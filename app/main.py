@@ -18,7 +18,10 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Application lifecycle management."""
     logger.info("Starting AI Code Review Agent", env=settings.app_env)
-    await init_db()
+    try:
+        await init_db()
+    except Exception as e:
+        logger.warning("Database not available, running without DB", error=str(e))
     yield
     logger.info("Shutting down AI Code Review Agent")
 
